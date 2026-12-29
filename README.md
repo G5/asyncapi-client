@@ -65,6 +65,8 @@ In the callback service objects, you have access to the `job` and its fields (di
 - `message`
 - `response_code`
 
+If the endpoint returns a successful HTTP status but the response is missing a non-empty `job.url` string, the job enters `queue_error` and runs `on_queue_error`. Check `job.message` and `job.response_code` to diagnose a wrong endpoint. For connection failures with no response body, `job.message` contains the transport error.
+
 Currently, this Engine only works with [Sidekiq](http://sidekiq.org), [typhoeus](https://github.com/typhoeus/typhoeus), and [kaminari](https://github.com/amatsuda/kaminari). Customizing these can be introduced to this gem as needed.
 
 To run the application, you need to have the Sidekiq workers running as well.
